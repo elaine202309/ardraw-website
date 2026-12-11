@@ -1,11 +1,11 @@
 # AR Draw: Paint & Sketch website
 
-Static marketing site for **AR Draw: Paint & Sketch**, an AR drawing app for iPhone. The app projects a template or an imported photo onto paper through the camera, so the user can trace it with a real pencil.
+Static marketing site for **AR Draw: Paint & Sketch**, an AR drawing app for iPhone. The app projects a template or an imported photo onto paper through the camera, or shows it full-screen in Draw with Screen, so the user can trace it with a real pencil.
 
 - Local path: `C:\Users\elain\ardraw-website`
 - Stack: plain HTML, CSS and JavaScript. No framework, no build step.
-- Deploy target: GitHub Pages (not created yet).
-- App Store: https://apps.apple.com/us/app/ar-draw-paint-sketch/id6839998495 (provided 2026-12-08; the ID did not resolve through the public lookup at that time — verify the listing is live).
+- Live: https://elaine202309.github.io/ardraw-website/ (GitHub Pages, repo https://github.com/elaine202309/ardraw-website, public, `main`).
+- App Store: https://apps.apple.com/us/app/ar-draw-paint-sketch/id6839998495 (pending release; the ID did not resolve through the public lookup on 2026-12-08 — verify once live).
 
 ## Pages
 
@@ -44,20 +44,14 @@ Useful query parameters while reviewing:
 - `?static` — disables the scroll-reveal animation so full-page screenshots show every section
 - `?metrics` — writes `scrollWidth/clientWidth` into the document title, useful for checking horizontal overflow
 
-## Deploy to GitHub Pages
+## Deployed site
 
-The repo has not been created yet. When it is:
+- Repository: https://github.com/elaine202309/ardraw-website (public, `main`)
+- Live: https://elaine202309.github.io/ardraw-website/
+- Pages source: `main` branch, repository root. Pushes to `main` redeploy automatically.
+- First deployment: 2026-12-11.
 
-```bash
-git init
-git add .
-git commit -m "Add AR Draw website"
-git branch -M main
-git remote add origin https://github.com/elaine202309/ardraw-website.git
-git push -u origin main
-```
-
-Then enable Pages for the `main` branch root. All links are relative, so the site works both at `https://elaine202309.github.io/ardraw-website/` and on a custom domain. If a custom domain is added, put it in `CNAME` and update the absolute URLs listed below.
+All links are relative, so the site works both at the GitHub Pages URL and on a custom domain. If a custom domain is added, put it in `CNAME` and update the absolute URLs listed below.
 
 ## Before launch
 

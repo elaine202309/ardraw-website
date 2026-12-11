@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="ArDraw app icon — Pencil A, sketch version">
+  <defs>
+    <linearGradient id="bg" x1="96" y1="64" x2="928" y2="960" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".52" stop-color="#FFFBF2"/>
+      <stop offset="1" stop-color="#FFF3E4"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(250 140) rotate(42) scale(860)">
+      <stop stop-color="#FFFFFF" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#1E2238" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#180A4E" flood-opacity=".18"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".38"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+
+  <radialGradient gradientUnits="userSpaceOnUse" id="w1" cx="0" cy="0" r="1" gradientTransform="translate(280 280) scale(370)">
+    <stop stop-color="#4F8DFF" stop-opacity=".6"/><stop offset="1" stop-color="#6FA8FF" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient gradientUnits="userSpaceOnUse" id="w2" cx="0" cy="0" r="1" gradientTransform="translate(750 300) scale(380)">
+    <stop stop-color="#A855F7" stop-opacity=".55"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient gradientUnits="userSpaceOnUse" id="w3" cx="0" cy="0" r="1" gradientTransform="translate(330 770) scale(350)">
+    <stop stop-color="#FF6B8A" stop-opacity=".5"/><stop offset="1" stop-color="#FF8FA3" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient gradientUnits="userSpaceOnUse" id="w4" cx="0" cy="0" r="1" gradientTransform="translate(760 780) scale(310)">
+    <stop stop-color="#FFC24B" stop-opacity=".42"/><stop offset="1" stop-color="#FFD166" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="1024" height="1024" fill="url(#w1)"/>
+  <rect width="1024" height="1024" fill="url(#w2)"/>
+  <rect width="1024" height="1024" fill="url(#w3)"/>
+  <rect width="1024" height="1024" fill="url(#w4)"/>
+
+  <rect width="1024" height="1024" filter="url(#grain)" opacity=".03"/>
+
+  <!-- hand-drawn focus ring -->
+  <circle cx="512" cy="222" r="40" fill="none" stroke="#1E2238" stroke-width="12"
+          stroke-linecap="round" stroke-dasharray="172 26" opacity=".6"
+          transform="rotate(-32 512 222)"/>
+  <circle cx="512" cy="222" r="45" fill="none" stroke="#1E2238" stroke-width="5"
+          stroke-linecap="round" stroke-dasharray="54 38" opacity=".22"
+          transform="rotate(18 512 222)"/>
+  <circle cx="512" cy="222" r="9" fill="#1E2238"/>
+
+  <g>
+    <!-- left leg: main pass + a lighter second pass -->
+    <path d="M334 752C372 640 430 430 512 268" fill="none" stroke="#1E2238" stroke-width="86" stroke-linecap="round"/>
+    <path d="M346 746C388 636 444 438 518 276" fill="none" stroke="#1E2238" stroke-width="16" stroke-linecap="round" opacity=".38"/>
+
+    <!-- light hatching on the left leg -->
+    <g stroke="#B9B2A1" stroke-width="7" stroke-linecap="round" opacity=".5">
+      <path d="M340 708L378 692"/>
+      <path d="M352 672L390 656"/>
+      <path d="M364 636L402 620"/>
+      <path d="M376 600L414 584"/>
+    </g>
+
+    <!-- crossbar: main pass + a lighter second pass -->
+    <path d="M414 560C478 552 566 566 646 560" fill="none" stroke="#1E2238" stroke-width="70" stroke-linecap="round"/>
+    <path d="M422 572C486 566 568 578 638 572" fill="none" stroke="#1E2238" stroke-width="12" stroke-linecap="round" opacity=".32"/>
+
+    <!-- right leg: the pencil -->
+    <g transform="translate(512 268) rotate(-22.5)">
+      <rect x="-44" y="0" width="88" height="400" rx="36" fill="#1E2238"/>
+
+      <!-- pencil facet and a couple of sharpening marks -->
+      <rect x="16" y="8" width="22" height="384" rx="11" fill="#C9C2B1" opacity=".5"/>
+      <g stroke="#B9B2A1" stroke-width="6" stroke-linecap="round" opacity=".45">
+        <path d="M-28 330L-10 336"/>
+        <path d="M-26 356L-8 362"/>
+      </g>
+
+      <rect x="-44" y="352" width="88" height="10" fill="#FF5C8A"/>
+
+      <!-- sharpened tip -->
+      <path d="M-44 380H44L0 510Z" fill="#1E2238"/>
+      <path d="M0 380H44L0 510Z" fill="#B9B2A1" opacity=".55"/>
+      <path d="M-42 384H42" stroke="#9C9585" stroke-width="5" opacity=".55"/>
+      <path d="M-16 460L0 510L16 460Z" fill="#15131F"/>
+    </g>
+  </g>
+
+  <!-- graphite dust around the tip -->
+  <g fill="#1E2238">
+    <circle cx="736" cy="752" r="5" opacity=".8"/>
+    <circle cx="716" cy="774" r="3.5" opacity=".65"/>
+    <circle cx="752" cy="736" r="3" opacity=".55"/>
+    <circle cx="702" cy="792" r="2.5" opacity=".5"/>
+    <circle cx="744" cy="775" r="2" opacity=".45"/>
+  </g>
+</svg>

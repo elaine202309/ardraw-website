@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AR Draw: Paint &amp; Sketch — AR Drawing & Tracing App</title>
+<meta name="description" content="AR Draw: Paint &amp; Sketch turns your iPhone into an AR drawing projector. Pick a template or import a photo, lay paper under the camera, and trace with a real pencil.">
+<link rel="canonical" href="https://elaine202309.github.io/ardraw-website/">
+<meta name="theme-color" content="#2f6bff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AR Draw: Paint &amp; Sketch">
+<meta property="og:title" content="AR Draw: Paint &amp; Sketch — Project it. Trace it. Draw it.">
+<meta property="og:description" content="Turn your iPhone into an AR drawing projector. Pick a template or import a photo, then trace it on paper with a real pencil.">
+<meta property="og:url" content="https://elaine202309.github.io/ardraw-website/">
+<meta property="og:image" content="https://elaine202309.github.io/ardraw-website/images/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AR Draw: Paint &amp; Sketch — Project it. Trace it. Draw it.">
+<meta name="twitter:description" content="Turn your iPhone into an AR drawing projector. Pick a template or import a photo, then trace it on paper with a real pencil.">
+<meta name="twitter:image" content="https://elaine202309.github.io/ardraw-website/images/og-cover.png">
+<link rel="icon" href="images/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AR Draw: Paint & Sketch",
+  "alternateName": "AR Draw",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "iOS",
+  "description": "An AR drawing app for iPhone. Project a template or your own photo onto paper through the camera and trace it with a real pencil.",
+  "url": "https://elaine202309.github.io/ardraw-website/",
+  "downloadUrl": "https://apps.apple.com/us/app/ar-draw-paint-sketch/id6839998495",
+  "image": "https://elaine202309.github.io/ardraw-website/images/og-cover.png",
+  "screenshot": [
+    "https://elaine202309.github.io/ardraw-website/images/ardraw-home.webp",
+    "https://elaine202309.github.io/ardraw-website/images/ardraw-trace.webp",
+    "https://elaine202309.github.io/ardraw-website/images/ardraw-styles.webp"
+  ],
+  "inLanguage": "en",
+  "publisher": { "@type": "Organization", "name": "AR Draw" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is AR Draw?",
+      "acceptedAnswer": { "@type": "Answer", "text": "AR Draw: Paint & Sketch is an AR drawing app for iPhone. It projects a reference onto your paper through the camera in Draw with Camera, or shows it full-screen in Draw with Screen. You can use a ready-made template, import your own photo, or sketch in Free Draw." }
+    },
+    {
+      "@type": "Question",
+      "name": "How does AR tracing work?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Draw with Camera overlays the reference on the live camera view, aligned with your paper. Draw with Screen shows the reference full-screen and keeps the display bright and awake, with no camera. Adjust zoom, opacity and rotation, then trace the lines." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to print the template?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The template only appears on your phone screen. Your paper stays blank until you draw on it, which is what makes the method work." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I trace my own photos?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Tap Import Photo, choose an image from your library, then pick Original, Sketch, Watercolor or Line Art before sending it to Draw with Camera or Draw with Screen." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is Draw with Screen?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Draw with Screen shows a full-screen reference with the display bright and awake. No camera or stand is used. You can adjust opacity, rotate, reset or change the template, use the grid, lock the screen and set a timer." }
+    },
+    {
+      "@type": "Question",
+      "name": "What do I need besides the app?",
+      "acceptedAnswer": { "@type": "Answer", "text": "An iPhone, paper and a pencil. Draw with Camera also needs something to hold the phone above the paper; Draw with Screen does not." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I draw without a template?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Free Draw gives you a blank canvas with a color palette, adjustable brush size, eraser, undo and sharing. It is separate from the two tracing modes." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work with any pencil?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Any ordinary pencil or pen works. The app provides the guide; the drawing happens on paper." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I get help?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Email support@mxcode.com or visit the support page. Include your iPhone model, iOS version and a screenshot if something looks wrong." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="AR Draw home">
+      <img src="images/logo-mark.svg?v=2" alt="" width="34" height="34">
+      <span class="brand-text"><strong>AR Draw</strong><small>Paint &amp; Sketch</small></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#templates">Templates</a></li>
+        <li><a href="how-to-use.html">Guide</a></li>
+        <li><a href="support.html">Support</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn--primary btn--sm" href="https://apps.apple.com/us/app/ar-draw-paint-sketch/id6839998495">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Download
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg class="icon-open" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <ul>
+      <li><a href="#how-it-works">How it works</a></li>
+      <li><a href="#templates">Templates</a></li>
+      <li><a href="how-to-use.html">Guide</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+    </ul>
+    <a class="btn btn--primary" href="https://apps.apple.com/us/app/ar-draw-paint-sketch/id6839998495">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      Download on the App Store
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">AR drawing for iPhone</p>
+        <h1>Project it.<br>Trace it.<br><span class="grad-text">Draw it.</span></h1>
+        <p class="lead">AR Draw: Paint &amp; Sketch turns your iPhone into an AR drawing projector. Pick a template or import a photo, then trace with the camera — or switch to Draw with Screen for a full-screen reference.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="https://apps.apple.com/us/app/ar-draw-paint-sketch/id6839998495">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Download on the App Store
+          </a>
+          <a class="btn btn--ghost" href="#how-it-works">See how it works</a>
+        </div>
+        <ul class="hero-facts">
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Ready-made templates</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Use your own photos</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>Two drawing modes</li>
+        </ul>
+        <div class="hero-qr">
+          <img src="images/qr-appstore.svg" width="96" height="96" alt="QR code to download AR Draw from the App Store">
+          <div class="hero-qr-copy"><strong>Scan to download</strong><span>Point your iPhone camera at the code to open the App Store.</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-label="AR Draw drawing modes">
+        <span class="blob" aria-hidden="true"></span>
+        <span class="ring" aria-hidden="true"></span>
+        <div class="phone phone--back">
+          <img src="images/ardraw-screen.webp" width="760" height="1649" alt="Draw with Screen mode showing a full-screen line-art dog" fetchpriority="high">
+        </div>
+        <div class="phone phone--main">
+          <img src="images/ardraw-modes.webp" width="760" height="1649" alt="Choose a Drawing Mode screen with Draw with Camera and Draw with Screen" fetchpriority="high">
+        </div>
+        <div class="float-tag float-tag--opacity">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="13" rx="2.5"/><path d="M9 20.5h6M12 16.5v4"/></svg>
+          <span><strong>Screen mode</strong><span>No camera needed</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">How it works</p>
+        <h2>Three steps to your first drawing.</h2>
+        <p class="lead">No tracing paper, no printer, no special equipment. Pick a reference, choose the camera or the screen, and trace with a pencil.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step-card reveal">
+          <span class="step-num" aria-hidden="true">01</span>
+          <h3>Choose a reference and a mode</h3>
+          <p>Browse templates by subject or import a photo from your library, then choose Draw with Camera or Draw with Screen. On imports, preview Sketch, Watercolor and Line Art to find the clearest lines.</p>
+        </article>
+        <article class="step-card reveal">
+          <span class="step-num" aria-hidden="true">02</span>
+          <h3>Set up your workspace</h3>
+          <p>For Draw with Camera, lay your paper down and prop the iPhone above it. For Draw with Screen, keep the phone in front of you — no camera or stand is used.</p>
+        </article>
+        <article class="step-card reveal">
+          <span class="step-num" aria-hidden="true">03</span>
+          <h3>Trace and draw</h3>
+          <p>Follow the lines with a pencil. Adjust opacity and rotation, use the grid, lock the screen and set a timer in either mode. Lift the phone when you are ready to finish by eye.</p>
+        </article>
+      </div>
+
+      <div class="needs reveal">
+        <strong>What you need</strong>
+        <ul>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>iPhone</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/></svg>Paper</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 3.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10z"/><path d="m13.5 7.5 3 3"/></svg>Pencil</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v9"/><path d="m8 13 4 4 4-4"/><path d="M5 20h14"/><path d="M9 20l3-4 3 4"/></svg>Phone stand (camera mode)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section section--soft" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Features</p>
+        <h2>Everything you need to start tracing.</h2>
+        <p class="lead">A focused set of tools for one job: getting the reference out of your head and onto the page.</p>
+      </div>
+
+      <div class="features">
+        <article class="feature-card reveal">
+          <span class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H6a2 2 0 0 0-2 2v3M15 4h3a2 2 0 0 1 2 2v3M9 20H6a2 2 0 0 1-2-2v-3M15 20h3a2 2 0 0 0 2-2v-3"/><rect x="8" y="9" width="8" height="6.5" rx="2"/><circle cx="12" cy="12.2" r="1.6"/></svg></span>
+          <h3>Draw with Camera</h3>
+          <p>Point the camera at your paper and trace the live overlay. Adjust zoom, opacity and rotation, and use the grid, screen lock and timer while you draw.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span>
+          <h3>A template for every subject</h3>
+          <p>Anatomy, animals, people, cars, food, architecture and more — each one drawn as a clean line reference.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="m4.5 17 4.6-4.4a2 2 0 0 1 2.7 0l2.4 2.3 1.7-1.6a2 2 0 0 1 2.7 0l1.9 1.8"/></svg></span>
+          <h3>Import your own photos</h3>
+          <p>Turn a pet, a portrait or a photo you love into a traceable reference in a few taps.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7z"/><path d="M18 15.5 18.8 18l2.2.8-2.2.8L18 22l-.8-2.4-2.2-.8 2.2-.8z"/></svg></span>
+          <h3>Sketch, watercolor or line art</h3>
+          <p>Preview your photo in three drawing styles and pick the version with the clearest edges to trace.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="12.5" rx="2.5"/><path d="M9 20h6M12 16.5V20"/></svg></span>
+          <h3>Draw with Screen</h3>
+          <p>Use a full-screen reference while the display stays bright and awake. No camera or stand is used. Rotate, reset, change template, use the grid and lock the screen.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 3.6-1 10.2-10.2a2.1 2.1 0 0 0-3-3L4.6 16z"/><path d="m13.8 7.8 2.9 2.9"/><path d="M15 20h6"/></svg></span>
+          <h3>Free Draw</h3>
+          <p>Want to paint or sketch on screen instead? Use the full color palette, adjustable brush size, eraser, undo and share.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Templates -->
+  <section class="section" id="templates">
+    <div class="container">
+      <div class="templates-head">
+        <div class="section-head section-head--left reveal">
+          <p class="eyebrow">Template library</p>
+          <h2>Find something to draw.</h2>
+          <p class="lead">Every template is a clean line reference made to be traced — not a finished artwork you have to copy.</p>
+        </div>
+        <a class="text-link" href="how-to-use.html">Read the full guide
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <div class="chips reveal" role="group" aria-label="Filter templates by category">
+        <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">All templates</button>
+        <button class="chip" type="button" data-filter="anatomy" aria-pressed="false">Anatomy</button>
+        <button class="chip" type="button" data-filter="cute" aria-pressed="false">Cute</button>
+        <button class="chip" type="button" data-filter="animals" aria-pressed="false">Animals</button>
+        <button class="chip" type="button" data-filter="people" aria-pressed="false">People</button>
+        <button class="chip" type="button" data-filter="aesthetics" aria-pressed="false">Aesthetics</button>
+        <button class="chip" type="button" data-filter="cars" aria-pressed="false">Cars</button>
+        <button class="chip" type="button" data-filter="nature" aria-pressed="false">Nature</button>
+        <button class="chip" type="button" data-filter="architecture" aria-pressed="false">Architecture</button>
+        <button class="chip" type="button" data-filter="basic" aria-pressed="false">Basic</button>
+        <button class="chip" type="button" data-filter="food" aria-pressed="false">Food</button>
+        <button class="chip" type="button" data-filter="object" aria-pressed="false">Object</button>
+      </div>
+
+      <div class="template-grid">
+        <figure class="template-card reveal" data-cat="anatomy" data-featured="true">
+          <img src="images/templates/anatomy-eye-study.webp" width="520" height="588" loading="lazy" alt="Line-art study of an eye, nose, ear and lips">
+          <figcaption><strong>Eye study</strong><span>Anatomy</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="anatomy">
+          <img src="images/templates/anatomy-eye.webp" width="520" height="588" loading="lazy" alt="Detailed line-art drawing of a single eye">
+          <figcaption><strong>Eye detail</strong><span>Anatomy</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="anatomy">
+          <img src="images/templates/anatomy-legs.webp" width="520" height="588" loading="lazy" alt="Line-art study of legs wearing strappy heels">
+          <figcaption><strong>Heels study</strong><span>Anatomy</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="cute">
+          <img src="images/templates/cute-panda.webp" width="520" height="438" loading="lazy" alt="Cute panda using a laptop, drawn in clean outlines">
+          <figcaption><strong>Panda</strong><span>Cute</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="cute" data-featured="true">
+          <img src="images/templates/cute-shiba.webp" width="520" height="588" loading="lazy" alt="Cute shiba inu line-art template">
+          <figcaption><strong>Shiba</strong><span>Cute</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="cute">
+          <img src="images/templates/cute-puppy.webp" width="520" height="588" loading="lazy" alt="Puppy with a scarf and winter hat, drawn in outlines">
+          <figcaption><strong>Puppy</strong><span>Cute</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="animals">
+          <img src="images/templates/animal-dog.webp" width="520" height="588" loading="lazy" alt="Shaded pencil-style portrait of a dog">
+          <figcaption><strong>Dog portrait</strong><span>Animals</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="animals">
+          <img src="images/templates/animal-golden.webp" width="520" height="588" loading="lazy" alt="Golden retriever line-art portrait">
+          <figcaption><strong>Golden retriever</strong><span>Animals</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="animals" data-featured="true">
+          <img src="images/templates/animal-kitten.webp" width="520" height="588" loading="lazy" alt="Fluffy kitten drawn as a pencil sketch">
+          <figcaption><strong>Kitten</strong><span>Animals</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="people">
+          <img src="images/templates/people-woman-wind.webp" width="520" height="438" loading="lazy" alt="Portrait of a woman with wind-blown hair, drawn in soft lines">
+          <figcaption><strong>Wind</strong><span>People</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="people" data-featured="true">
+          <img src="images/templates/people-woman-bob.webp" width="520" height="588" loading="lazy" alt="Portrait of a woman with a short bob, drawn in pencil style">
+          <figcaption><strong>Portrait</strong><span>People</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="people">
+          <img src="images/templates/people-boy.webp" width="520" height="588" loading="lazy" alt="Portrait of a boy in a hoodie, drawn in soft pencil lines">
+          <figcaption><strong>Boy</strong><span>People</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="aesthetics" data-featured="true">
+          <img src="images/templates/aesthetics-flower-face.webp" width="520" height="588" loading="lazy" alt="Portrait of a woman with a flower over one eye, drawn in fine lines">
+          <figcaption><strong>Flower face</strong><span>Aesthetics</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="aesthetics">
+          <img src="images/templates/aesthetics-orange-hair.webp" width="520" height="588" loading="lazy" alt="Profile of a woman with orange flowers in her hair">
+          <figcaption><strong>Orange bloom</strong><span>Aesthetics</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="cars" data-featured="true">
+          <img src="images/templates/cars-race.webp" width="520" height="588" loading="lazy" alt="Line-art drawing of a race car in motion">
+          <figcaption><strong>Race car</strong><span>Cars</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="cars">
+          <img src="images/templates/cars-red-race.webp" width="520" height="588" loading="lazy" alt="Sketch of a low red concept car">
+          <figcaption><strong>Concept car</strong><span>Cars</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="nature" data-featured="true">
+          <img src="images/templates/nature-mountain.webp" width="520" height="588" loading="lazy" alt="Mountain landscape with a river and pine trees, drawn in ink">
+          <figcaption><strong>Mountain river</strong><span>Nature</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="nature">
+          <img src="images/templates/nature-sunset.webp" width="520" height="588" loading="lazy" alt="Colorful sunset over a lake and mountains">
+          <figcaption><strong>Sunset lake</strong><span>Nature</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="architecture" data-featured="true">
+          <img src="images/templates/architecture-bigben.webp" width="520" height="588" loading="lazy" alt="Big Ben and the Houses of Parliament, partly colored">
+          <figcaption><strong>Big Ben</strong><span>Architecture</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="architecture">
+          <img src="images/templates/architecture-pagoda.webp" width="520" height="588" loading="lazy" alt="Traditional pagoda drawn in detailed line art">
+          <figcaption><strong>Pagoda</strong><span>Architecture</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="basic" data-featured="true">
+          <img src="images/templates/basic-pc.webp" width="520" height="588" loading="lazy" alt="Desktop PC case drawn in perspective">
+          <figcaption><strong>PC case</strong><span>Basic</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="basic">
+          <img src="images/templates/basic-can.webp" width="520" height="588" loading="lazy" alt="Soda can drawn in clean outlines">
+          <figcaption><strong>Can</strong><span>Basic</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="food">
+          <img src="images/templates/food-fruit.webp" width="520" height="588" loading="lazy" alt="Apple, pear and a slice, drawn with pencil shading">
+          <figcaption><strong>Fruit study</strong><span>Food</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="food" data-featured="true">
+          <img src="images/templates/food-burger.webp" width="520" height="588" loading="lazy" alt="Detailed colored drawing of a burger">
+          <figcaption><strong>Burger</strong><span>Food</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="object">
+          <img src="images/templates/object-pda.webp" width="520" height="588" loading="lazy" alt="Handheld device with a keyboard, drawn in line art">
+          <figcaption><strong>Handheld</strong><span>Object</span></figcaption>
+        </figure>
+        <figure class="template-card reveal" data-cat="object" data-featured="true">
+          <img src="images/templates/object-watch.webp" width="520" height="588" loading="lazy" alt="Mechanical watch with an open movement, drawn in detail">
+          <figcaption><strong>Watch</strong><span>Object</span></figcaption>
+        </figure>
+      </div>
+      <p class="template-note" id="template-note" aria-live="polite">Browse by category, or open AR Draw to see the full library.</p>
+    </div>
+  </section>
+
+  <!-- Photo to line art -->
+  <section class="section section--soft" id="styles">
+    <div class="container split">
+      <div class="split-copy reveal">
+        <p class="eyebrow">Import a photo</p>
+        <h2>Your photo, redrawn for tracing.</h2>
+        <p class="lead">Not every photo makes a good reference. Busy backgrounds and soft edges are hard to follow, so AR Draw lets you preview four versions before you start.</p>
+        <ul class="style-list">
+          <li><strong>Original</strong><span>Keep the photo exactly as it is.</span></li>
+          <li><strong>Sketch</strong><span>Soft pencil shading for a classic study.</span></li>
+          <li><strong>Watercolor</strong><span>A looser, more painterly reference.</span></li>
+          <li><strong>Line Art</strong><span>Clean outlines with the least visual noise.</span></li>
+        </ul>
+        <a class="text-link" href="how-to-use.html#import">See how to import a photo
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="split-media split-media--strip reveal">
+        <div class="phone">
+          <img src="images/ardraw-styles.webp" width="760" height="1649" loading="lazy" alt="Choose Style screen showing a dog photo with Original, Sketch, Watercolor and Line Art options">
+        </div>
+        <div class="style-strip" aria-hidden="true">
+          <figure><img src="images/templates/style-original.webp" width="400" height="420" loading="lazy" alt=""><figcaption>Original</figcaption></figure>
+          <figure><img src="images/templates/style-sketch.webp" width="400" height="420" loading="lazy" alt=""><figcaption>Sketch</figcaption></figure>
+          <figure><img src="images/templates/style-watercolor.webp" width="400" height="420" loading="lazy" alt=""><figcaption>Watercolor</figcaption></figure>
+          <figure><img src="images/templates/style-lineart.webp" width="400" height="420" loading="lazy" alt=""><figcaption>Line Art</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- More ways -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Also in the app</p>
+        <h2>Two more ways to make something.</h2>
+      </div>
+      <div class="duo">
+        <article class="duo-card reveal">
+          <span class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 3.6-1 10.2-10.2a2.1 2.1 0 0 0-3-3L4.6 16z"/><path d="m13.8 7.8 2.9 2.9"/></svg></span>
+          <div>
+            <h3>Free Draw</h3>
+            <p>A blank canvas when you do not want a reference. Paint or sketch on screen with a full color palette, adjustable brush size, eraser and undo.</p>
+          </div>
+        </article>
+        <article class="duo-card reveal">
+          <span class="feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1L9 4h6l1.5 2h1A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.2"/></svg></span>
+          <div>
+            <h3>Capture and share</h3>
+            <p>Snap the camera view to remember your setup, or share a finished sketch straight from the canvas.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--soft" id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions, answered.</h2>
+      </div>
+      <div class="faq reveal">
+        <details class="faq-item">
+          <summary>What is AR Draw?</summary>
+          <p>AR Draw: Paint &amp; Sketch is an AR drawing app for iPhone. It projects a reference onto your paper through the camera in Draw with Camera, or shows it full-screen in Draw with Screen. You can use a ready-made template, import your own photo, or sketch in Free Draw.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does AR tracing work?</summary>
+          <p>Draw with Camera overlays the reference on the live camera view, aligned with your paper. Draw with Screen shows the reference full-screen and keeps the display bright and awake, with no camera. Adjust zoom, opacity and rotation, then trace the lines.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do I need to print the template?</summary>
+          <p>No. The template only appears on your phone screen. Your paper stays blank until you draw on it, which is what makes the method work.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I trace my own photos?</summary>
+          <p>Yes. Tap Import Photo, choose an image from your library, then pick Original, Sketch, Watercolor or Line Art before sending it to Draw with Camera or Draw with Screen.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is Draw with Screen?</summary>
+          <p>Draw with Screen shows a full-screen reference with the display bright and awake. No camera or stand is used. You can adjust opacity, rotate, reset or change the template, use the grid, lock the screen and set a timer.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What do I need besides the app?</summary>
+          <p>An iPhone, paper and a pencil. Draw with Camera also needs something to hold the phone above the paper; Draw with Screen does not.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I draw without a template?</summary>
+          <p>Yes. Free Draw gives you a blank canvas with a color palette, adjustable brush size, eraser, undo and sharing. It is separate from the two tracing modes.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does it work with any pencil?</summary>
+          <p>Any ordinary pencil or pen works. The app provides the guide; the drawing happens on paper.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Where can I get help?</summary>
+          <p>Email <a href="mailto:support@mxcode.com">support@mxcode.com</a> or visit the <a href="support.html">support page</a>. Include your iPhone model, iOS version and a screenshot if something looks wrong.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-band reveal">
+        <img class="cta-deco cta-deco--left" src="images/templates/animal-kitten.webp" width="520" height="588" loading="lazy" alt="">
+        <img class="cta-deco cta-deco--right" src="images/templates/anatomy-eye.webp" width="520" height="588" loading="lazy" alt="">
+        <h2>Ready to draw what you see?</h2>
+        <p>Pick a template, choose Draw with Camera or Draw with Screen, and trace your first picture tonight.</p>
+        <a class="btn btn--light" href="https://apps.apple.com/us/app/ar-draw-paint-sketch/id6839998495">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Download on the App Store
+        </a>
+        <div class="qr-block">
+          <img src="images/qr-appstore.svg" width="128" height="128" alt="QR code to download AR Draw from the App Store">
+          <div class="qr-copy"><strong>Scan to download</strong><span>Open the Camera app on your iPhone and point it at the code.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <img src="images/logo-mark.svg?v=2" alt="" width="34" height="34">
+          <span class="brand-text"><strong>AR Draw</strong><small>Paint &amp; Sketch</small></span>
+        </a>
+        <p>An AR drawing app for iPhone. Project a template or your own photo onto paper and trace it with a real pencil.</p>
+        <a class="mail" href="mailto:support@mxcode.com">support@mxcode.com</a>
+      </div>
+      <div class="footer-col">
+        <h3>Product</h3>
+        <ul>
+          <li><a href="index.html#how-it-works">How it works</a></li>
+          <li><a href="index.html#templates">Templates</a></li>
+          <li><a href="index.html#styles">Photo import</a></li>
+          <li><a href="how-to-use.html">Guide</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="support.html">Help center</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="mailto:support@mxcode.com">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> AR Draw. All rights reserved.</span>
+      <span>App Store is a trademark of Apple Inc. AR Draw is not affiliated with Apple.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

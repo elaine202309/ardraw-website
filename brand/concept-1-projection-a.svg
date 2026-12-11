@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="ArDraw logo concept: Projection A">
+  <defs>
+    <linearGradient id="bg" x1="96" y1="64" x2="928" y2="960" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3D5BFF"/>
+      <stop offset=".52" stop-color="#6247F0"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(250 140) rotate(42) scale(860)">
+      <stop stop-color="#fff" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sh" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="16" stdDeviation="22" flood-color="#180A4E" flood-opacity=".3"/>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+
+  <!-- projection beams form the legs of the A -->
+  <path d="M470 258h50L380 738H286Z" fill="#fff" opacity=".97"/>
+  <path d="M504 258h50l184 480h-94Z" fill="#fff" opacity=".97"/>
+
+  <!-- paper -->
+  <rect x="276" y="738" width="472" height="30" rx="15" fill="#fff" opacity=".96"/>
+
+  <!-- phone -->
+  <g filter="url(#sh)">
+    <rect x="432" y="162" width="160" height="100" rx="28" fill="#fff"/>
+    <rect x="486" y="180" width="52" height="6" rx="3" fill="#DAD6FF"/>
+    <rect x="486" y="238" width="52" height="6" rx="3" fill="#DAD6FF"/>
+  </g>
+
+  <!-- pencil crossbar -->
+  <g filter="url(#sh)">
+    <rect x="344" y="512" width="236" height="52" rx="26" fill="#fff"/>
+    <rect x="368" y="512" width="15" height="52" fill="#6247F0"/>
+    <path d="M580 512L674 538L580 564Z" fill="#fff"/>
+    <path d="M642 527L674 538L642 549Z" fill="#2A1A66"/>
+  </g>
+</svg>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1600px; height: 980px; }
+  body { background: #f5f6fb; font-family: "SF Pro Display", -apple-system, "Segoe UI", Arial, sans-serif; color: #0b0f19; padding: 52px 60px 36px; }
+  header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 28px; }
+  .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #3d5bff; margin-bottom: 9px; }
+  h1 { margin: 0; font-size: 46px; font-weight: 800; letter-spacing: -.045em; line-height: 1; }
+  header p { margin: 0 0 4px; max-width: 480px; font-size: 14px; line-height: 1.6; color: #5b6478; text-align: right; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card { background: #fff; border: 1px solid #e5e8f1; border-radius: 24px; padding: 26px; box-shadow: 0 18px 40px -30px rgba(24,32,64,.3); display: flex; flex-direction: column; min-height: 640px; }
+  .icon { width: 240px; height: 240px; border-radius: 54px; display: block; margin: 0 auto; box-shadow: 0 22px 40px -20px rgba(24,32,64,.35); }
+  .small-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; justify-content: center; }
+  .small { width: 56px; height: 56px; border-radius: 13px; display: block; }
+  .small-label { font-size: 10px; font-weight: 700; color: #8a93a8; letter-spacing: .06em; text-transform: uppercase; }
+  .copy { margin-top: 18px; }
+  .meta { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+  .num { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: #8a93a8; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; background: #eef0ff; color: #4c3fd6; font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  h2 { margin: 0 0 7px; font-size: 23px; font-weight: 800; letter-spacing: -.035em; }
+  .desc { margin: 0; font-size: 13.5px; line-height: 1.65; color: #5b6478; }
+  footer { margin-top: 22px; display: flex; justify-content: space-between; gap: 40px; font-size: 12px; line-height: 1.5; color: #8a93a8; }
+  footer b { color: #5b6478; }
+</style>
+</head>
+<body>
+  <header>
+    <div><div class="eyebrow">Pencil A · more life</div><h1>Same sketch, warmer blood.</h1></div>
+    <p>Three ways to keep the hand-drawn A and the paper story, but lose the muted stationery feel.</p>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <img class="icon" src="../brand/ardraw-icon-lively-colorpop.svg" alt="Color pop paper">
+      <div class="small-row"><img class="small" src="../brand/ardraw-icon-lively-colorpop.svg" alt=""><span class="small-label">64 px</span></div>
+      <div class="copy">
+        <div class="meta"><span class="num">01</span></div>
+        <h2>Color Pop Paper</h2>
+        <p class="desc">纸底 + 渐变 A，最轻快；但缩到 64px 时，A 和蓝底的对比较弱。</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <img class="icon" src="../brand/ardraw-icon-lively-watercolor.svg" alt="Watercolor paper">
+      <div class="small-row"><img class="small" src="../brand/ardraw-icon-lively-watercolor.svg" alt=""><span class="small-label">64 px</span></div>
+      <div class="copy">
+        <div class="meta"><span class="num">02</span><span class="badge">Recommended</span></div>
+        <h2>Watercolor Paper</h2>
+        <p class="desc">深墨 A + 蓝、紫、珊瑚、黄的水彩晕染。艺术感最强，64px 下也最清楚，像一页真的画稿。</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <img class="icon" src="../brand/ardraw-icon-lively-sunset.svg" alt="Sunset gradient">
+      <div class="small-row"><img class="small" src="../brand/ardraw-icon-lively-sunset.svg" alt=""><span class="small-label">64 px</span></div>
+      <div class="copy">
+        <div class="meta"><span class="num">03</span></div>
+        <h2>Sunset Gradient</h2>
+        <p class="desc">蓝→紫→珊瑚的夕阳底，白线稿 + 金色铅笔箍。最亮、最有货架冲击，但也最接近常规渐变图标。</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <span><b>My pick:</b> 02 Watercolor Paper — most artistic and most legible at 64px; 01 is lighter; 03 is the loudest on a home screen.</span>
+    <span>All three keep the same A silhouette and 1024 artboard.</span>
+  </footer>
+</body>
+</html>

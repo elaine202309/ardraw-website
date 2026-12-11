@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1320px; height: 2868px; overflow: hidden; }
+  body {
+    font-family: "Segoe UI", "SF Pro Display", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    color: #23273d;
+    background: #fffdf8;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    position: relative; width: 100%; height: 100%; overflow: hidden;
+    --accent: #2f6bff;
+    --w1: rgba(47,107,255,.16);
+    --w2: rgba(255,194,75,.13);
+    --w3: rgba(255,92,138,.12);
+    --w4: rgba(124,58,237,.10);
+  }
+  .wash {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(circle at 16% 10%, var(--w1), transparent 44%),
+      radial-gradient(circle at 84% 18%, var(--w2), transparent 40%),
+      radial-gradient(circle at 20% 78%, var(--w3), transparent 46%),
+      radial-gradient(circle at 82% 88%, var(--w4), transparent 44%);
+  }
+  .dots {
+    position: absolute; inset: 0; z-index: 1;
+    background-image: radial-gradient(rgba(35,39,61,.13) 1.4px, transparent 1.4px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(ellipse 68% 66% at 50% 38%, #000 10%, transparent 76%);
+    mask-image: radial-gradient(ellipse 68% 66% at 50% 38%, #000 10%, transparent 76%);
+  }
+  .brand {
+    position: absolute; top: 92px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 16px; z-index: 6;
+  }
+  .brand img { width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 6px 18px rgba(52,28,40,.18), 0 0 0 1px rgba(52,28,40,.05); }
+  .brand strong { display: block; font-size: 36px; font-weight: 800; letter-spacing: -.045em; line-height: 1; }
+  .brand small { display: block; margin-top: 5px; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #7d7585; }
+
+  .copy {
+    position: absolute; top: 250px; left: 50%; transform: translateX(-50%);
+    width: 1180px; text-align: center; z-index: 6;
+  }
+  .eyebrow { font-size: 22px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+  h1 { margin: 0; font-size: 104px; line-height: .98; letter-spacing: -.055em; font-weight: 800; color: #23273d; }
+  h1 span { color: var(--accent); }
+  h1 .grad { background: linear-gradient(135deg,#2f6bff 0%,#7c3aed 55%,#e84672 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { margin: 28px auto 0; max-width: 1000px; font-size: 34px; line-height: 1.4; color: #6b6374; }
+
+  .stage { position: absolute; top: 720px; left: 50%; transform: translateX(-50%); width: 1040px; height: 2148px; z-index: 3; }
+  .stage::before { content: ""; position: absolute; left: 50%; top: 90px; transform: translateX(-50%); width: 1060px; height: 1060px; border-radius: 50%; background: radial-gradient(circle, var(--w1), transparent 64%); filter: blur(10px); }
+  .phone { position: relative; z-index: 4; width: 920px; margin: 0 auto; background: #0b0f19; border-radius: 68px; padding: 14px; box-shadow: 0 50px 100px -34px rgba(35,20,40,.55), 0 8px 22px rgba(35,20,40,.16); }
+  .phone img { display: block; width: 100%; border-radius: 55px; filter: saturate(1.12) contrast(1.04) brightness(1.02); }
+
+  .template-board { position: absolute; top: 810px; left: 50%; transform: translateX(-50%); width: 1160px; z-index: 3; }
+  .tpl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .tpl-card { margin: 0; background: #fff; border: 1px solid #f0e5d8; border-radius: 24px; padding: 10px 10px 14px; box-shadow: 0 18px 40px -26px rgba(52,28,40,.3); }
+  .tpl-card img { display: block; width: 100%; aspect-ratio: 279/315; object-fit: cover; border-radius: 16px; background: #f8efe3; }
+  .tpl-card figcaption { padding: 10px 8px 2px; }
+  .tpl-card strong { display: block; font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
+  .tpl-card span { display: block; margin-top: 2px; font-size: 14px; color: #7d7585; }
+  .category-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+  .category-row span { padding: 10px 16px; border-radius: 999px; background: #fff; border: 1px solid #eadfd2; box-shadow: 0 6px 16px -14px rgba(52,28,40,.3); font-size: 16px; font-weight: 700; color: #3d3a48; }
+  .board-note { margin-top: 16px; text-align: center; font-size: 18px; color: #6b6374; }
+
+  .palette-board { position: absolute; top: 836px; left: 50%; transform: translateX(-50%); width: 1160px; z-index: 4; }
+  .palette-label { text-align: center; font-size: 20px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+  .palette-card { width: 1080px; margin: 0 auto; border-radius: 44px; background: #fff; border: 1px solid #f0e5d8; box-shadow: 0 34px 70px -30px rgba(52,28,40,.4); overflow: hidden; }
+  .palette-card img { display: block; width: 100%; }
+  .pills { display: flex; justify-content: center; gap: 14px; margin-top: 28px; }
+  .pill { display: flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; background: #fff; border: 1px solid #eadfd2; box-shadow: 0 10px 24px -18px rgba(52,28,40,.3); font-size: 20px; font-weight: 700; }
+  .pill i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+
+  .paint { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+  <div class="canvas" id="canvas">
+    <div class="wash"></div>
+    <div class="dots"></div>
+
+    <svg class="paint" id="paint" viewBox="0 0 1320 2868" preserveAspectRatio="none" hidden>
+      <defs>
+        <linearGradient id="p1" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#2f6bff"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#ff5c8a"/>
+        </linearGradient>
+      </defs>
+      <path d="M-40 1760 C 220 1520, 380 2040, 660 1740 S 1020 1500, 1360 1800" fill="none" stroke="url(#p1)" stroke-width="90" stroke-linecap="round" opacity=".55"/>
+      <path d="M80 2260 C 320 1980, 520 2440, 780 2140 S 1080 1880, 1360 2240" fill="none" stroke="#ffc24b" stroke-width="70" stroke-linecap="round" opacity=".5"/>
+      <path d="M180 2660 C 450 2420, 650 2820, 960 2500" fill="none" stroke="#ff5c8a" stroke-width="52" stroke-linecap="round" opacity=".45"/>
+    </svg>
+
+    <div class="brand">
+      <img src="../images/logo-mark.svg?v=2" alt="">
+      <div><strong>AR Draw</strong><small>Paint &amp; Sketch</small></div>
+    </div>
+
+    <div class="copy">
+      <div class="eyebrow" id="eyebrow">AR TRACING</div>
+      <h1 id="headline">Project any photo<br>onto <span>paper</span></h1>
+      <p class="sub" id="sub">Import a photo, prop up your iPhone, and the reference appears over your page.</p>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="phone"><img id="shot" src="../images/source/ar-trace-photo.png" alt=""></div>
+    </div>
+
+    <div class="template-board" id="templateBoard" hidden>
+      <div class="tpl-grid">
+        <figure class="tpl-card"><img src="../images/templates/anatomy-eye-study.webp" alt=""><figcaption><strong>Eye study</strong><span>Anatomy</span></figcaption></figure>
+        <figure class="tpl-card"><img src="../images/templates/cute-shiba.webp" alt=""><figcaption><strong>Shiba</strong><span>Cute</span></figcaption></figure>
+        <figure class="tpl-card"><img src="../images/templates/animal-kitten.webp" alt=""><figcaption><strong>Kitten</strong><span>Animals</span></figcaption></figure>
+        <figure class="tpl-card"><img src="../images/templates/people-woman-bob.webp" alt=""><figcaption><strong>Portrait</strong><span>People</span></figcaption></figure>
+        <figure class="tpl-card"><img src="../images/templates/aesthetics-flower-face.webp" alt=""><figcaption><strong>Flower face</strong><span>Aesthetics</span></figcaption></figure>
+        <figure class="tpl-card"><img src="../images/templates/cars-race.webp" alt=""><figcaption><strong>Race car</strong><span>Cars</span></figcaption></figure>
+        <figure class="tpl-card"><img src="../images/templates/nature-mountain.webp" alt=""><figcaption><strong>Mountain river</strong><span>Nature</span></figcaption></figure>
+        <figure class="tpl-card"><img src="../images/templates/architecture-bigben.webp" alt=""><figcaption><strong>Big Ben</strong><span>Architecture</span></figcaption></figure>
+        <figure class="tpl-card"><img src="../images/templates/food-burger.webp" alt=""><figcaption><strong>Burger</strong><span>Food</span></figcaption></figure>
+      </div>
+      <div class="category-row">
+        <span>Anatomy</span><span>Cute</span><span>Animals</span><span>People</span><span>Aesthetics</span><span>Cars</span><span>Nature</span><span>Architecture</span><span>Basic</span><span>Food</span><span>Object</span>
+      </div>
+      <div class="board-note">11 categories · clean line references</div>
+    </div>
+
+    <div class="palette-board" id="paletteBoard" hidden>
+      <div class="palette-label">Free Draw · color palette</div>
+      <div class="palette-card"><img src="../app-store/assets/palette-crop.png" alt=""></div>
+      <div class="pills">
+        <div class="pill"><i style="background:#2f6bff"></i>Colors</div>
+        <div class="pill"><i style="background:#7c3aed"></i>Brush size</div>
+        <div class="pill"><i style="background:#ff5c8a"></i>Eraser</div>
+        <div class="pill"><i style="background:#ffc24b"></i>Share</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const slides = [
+    {
+      type: 'phone',
+      eyebrow: 'AR TRACING',
+      headline: 'Project any photo<br>onto <span>paper</span>',
+      sub: 'Import a photo, prop up your iPhone, and the reference appears over your page.',
+      img: '../images/source/ar-trace-photo.png',
+      accent: '#2f6bff',
+      washes: ['rgba(47,107,255,.16)', 'rgba(255,194,75,.13)', 'rgba(255,92,138,.12)', 'rgba(124,58,237,.10)'],
+    },
+    {
+      type: 'phone',
+      eyebrow: 'TWO WAYS TO DRAW',
+      headline: 'Two ways to<br><span>draw</span>',
+      sub: 'Trace with the camera on paper, or switch to Draw with Screen for a full-screen reference with no camera.',
+      img: '../images/source/drawing-modes.png',
+      accent: '#7c3aed',
+      washes: ['rgba(124,58,237,.15)', 'rgba(47,107,255,.12)', 'rgba(255,92,138,.11)', 'rgba(255,194,75,.10)'],
+    },
+    {
+      type: 'phone',
+      eyebrow: 'LIVE OVERLAY',
+      headline: 'Trace with a<br><span>real pencil</span>',
+      sub: 'Follow the lines on screen and draw on paper. Zoom, opacity and rotation are one tap away.',
+      img: '../images/source/ar-trace.png',
+      accent: '#ff5c8a',
+      washes: ['rgba(255,92,138,.15)', 'rgba(124,58,237,.12)', 'rgba(47,107,255,.10)', 'rgba(255,194,75,.10)'],
+    },
+    {
+      type: 'templates',
+      eyebrow: 'TEMPLATE LIBRARY',
+      headline: 'Templates for<br><span>every subject</span>',
+      sub: 'Anatomy, animals, people, cars, nature, architecture and more — all clean line references.',
+      accent: '#b86b00',
+      washes: ['rgba(255,194,75,.17)', 'rgba(124,58,237,.11)', 'rgba(255,92,138,.10)', 'rgba(47,107,255,.09)'],
+    },
+    {
+      type: 'phone',
+      eyebrow: 'PHOTO IMPORT',
+      headline: 'Turn photos into<br><span>line art</span>',
+      sub: 'Preview Original, Sketch, Watercolor and Line Art before you start tracing.',
+      img: '../images/source/choose-style.png',
+      accent: '#7c3aed',
+      washes: ['rgba(124,58,237,.13)', 'rgba(255,194,75,.11)', 'rgba(47,107,255,.10)', 'rgba(255,92,138,.09)'],
+    },
+    {
+      type: 'phone',
+      eyebrow: 'DRAW WITH SCREEN',
+      headline: 'Draw with<br><span>screen</span>',
+      sub: 'The reference fills the display, which stays bright and awake. No camera or stand needed.',
+      img: '../images/source/draw-screen.png',
+      accent: '#2f6bff',
+      washes: ['rgba(47,107,255,.15)', 'rgba(124,58,237,.12)', 'rgba(255,92,138,.11)', 'rgba(255,194,75,.10)'],
+    },
+    {
+      type: 'palette',
+      eyebrow: 'FREE DRAW',
+      headline: 'Sketch freely<br><span class="grad">on screen</span>',
+      sub: 'Free Draw gives you a full color palette, brush size, eraser and share.',
+      accent: '#7c3aed',
+      washes: ['rgba(47,107,255,.14)', 'rgba(255,92,138,.13)', 'rgba(124,58,237,.12)', 'rgba(255,194,75,.11)'],
+    },
+  ];
+
+  const params = new URLSearchParams(location.search);
+  const idx = Math.min(7, Math.max(1, parseInt(params.get('s') || '1', 10)));
+  const d = slides[idx - 1];
+  const canvas = document.getElementById('canvas');
+  canvas.style.setProperty('--accent', d.accent);
+  canvas.style.setProperty('--w1', d.washes[0]);
+  canvas.style.setProperty('--w2', d.washes[1]);
+  canvas.style.setProperty('--w3', d.washes[2]);
+  canvas.style.setProperty('--w4', d.washes[3]);
+  document.getElementById('eyebrow').textContent = d.eyebrow;
+  document.getElementById('headline').innerHTML = d.headline;
+  document.getElementById('sub').textContent = d.sub;
+
+  const stage = document.getElementById('stage');
+  const templates = document.getElementById('templateBoard');
+  const palette = document.getElementById('paletteBoard');
+  const paint = document.getElementById('paint');
+
+  stage.hidden = d.type !== 'phone';
+  templates.hidden = d.type !== 'templates';
+  palette.hidden = d.type !== 'palette';
+  if (d.type === 'palette') paint.removeAttribute('hidden'); else paint.setAttribute('hidden', '');
+
+  if (d.img) document.getElementById('shot').src = d.img;
+
+  document.title = 'AR Draw screenshot ' + idx;
+</script>
+</body>
+</html>

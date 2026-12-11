@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1600px; height: 980px; }
+  body {
+    background: #f5f6fb;
+    font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    color: #0b0f19;
+    padding: 54px 60px 40px;
+  }
+  header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 30px; }
+  .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #3d5bff; margin-bottom: 10px; }
+  h1 { margin: 0; font-size: 46px; font-weight: 800; letter-spacing: -.045em; line-height: 1; }
+  header p { margin: 0 0 4px; max-width: 460px; font-size: 14px; line-height: 1.6; color: #5b6478; text-align: right; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card {
+    display: flex;
+    flex-direction: column;
+    padding: 26px;
+    background: #fff;
+    border: 1px solid #e5e8f1;
+    border-radius: 24px;
+    box-shadow: 0 18px 40px -30px rgba(24, 32, 64, .3);
+    min-height: 590px;
+  }
+  .icon-lg { width: 180px; height: 180px; border-radius: 40px; display: block; box-shadow: 0 18px 34px -16px rgba(76, 63, 214, .55); }
+  .small-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+  .icon-sm { width: 56px; height: 56px; border-radius: 13px; display: block; box-shadow: 0 8px 16px -8px rgba(76, 63, 214, .5); }
+  .small-row span { font-size: 11px; font-weight: 700; color: #8a93a8; letter-spacing: .06em; text-transform: uppercase; }
+
+  .copy { margin-top: 22px; }
+  .meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .badge { display: inline-block; padding: 4px 9px; border-radius: 999px; background: #eef0ff; color: #4c3fd6; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  .num { font-size: 12px; font-weight: 800; letter-spacing: .14em; color: #8a93a8; }
+  h2 { margin: 0 0 8px; font-size: 25px; font-weight: 800; letter-spacing: -.035em; }
+  .desc { margin: 0; font-size: 14px; line-height: 1.65; color: #5b6478; }
+
+  .lockup {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid #eef1f8;
+  }
+  .lockup img { width: 38px; height: 38px; border-radius: 9px; }
+  .lockup strong { font-size: 25px; font-weight: 800; letter-spacing: -.045em; }
+  .lockup em { font-style: normal; font-size: 10.5px; font-weight: 700; color: #8a93a8; margin-left: 2px; }
+
+  footer { margin-top: 24px; display: flex; justify-content: space-between; gap: 40px; font-size: 12px; line-height: 1.5; color: #8a93a8; }
+  footer b { color: #5b6478; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="eyebrow">Brand exploration · 2026-12-09</div>
+      <h1>ArDraw logo directions</h1>
+    </div>
+    <p>Three marks built from AR projection, a pencil, and a line moving from reference to paper.</p>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <img class="icon-lg" src="../brand/concept-1-projection-a.svg" alt="Projection A concept">
+      <div class="small-row"><img class="icon-sm" src="../brand/concept-1-projection-a.svg" alt=""><span>64 px</span></div>
+      <div class="copy">
+        <div class="meta"><span class="num">01</span></div>
+        <h2>Projection A</h2>
+        <p class="desc">手机投下的两束光构成 A 的两条腿，横杠是一支铅笔。名字、AR 和绘画在同一个字母里完成。</p>
+      </div>
+      <div class="lockup"><img src="../brand/concept-1-projection-a.svg" alt=""><strong>ArDraw</strong><em>AR drawing for iPhone</em></div>
+    </section>
+
+    <section class="card">
+      <img class="icon-lg" src="../brand/concept-2-pencil-a.svg" alt="Pencil A concept">
+      <div class="small-row"><img class="icon-sm" src="../brand/concept-2-pencil-a.svg" alt=""><span>64 px</span></div>
+      <div class="copy">
+        <div class="meta"><span class="num">02</span><span class="badge">Recommended</span></div>
+        <h2>Pencil A</h2>
+        <p class="desc">A 的右腿就是一支铅笔，顶部一个 AR 对焦点。缩到 64px 仍然最清楚，适合做正式 App 图标。</p>
+      </div>
+      <div class="lockup"><img src="../brand/concept-2-pencil-a.svg" alt=""><strong>ArDraw</strong><em>AR drawing for iPhone</em></div>
+    </section>
+
+    <section class="card">
+      <img class="icon-lg" src="../brand/concept-4-beam-and-page.svg" alt="Beam and page concept">
+      <div class="small-row"><img class="icon-sm" src="../brand/concept-4-beam-and-page.svg" alt=""><span>64 px</span></div>
+      <div class="copy">
+        <div class="meta"><span class="num">03</span></div>
+        <h2>Beam &amp; Page</h2>
+        <p class="desc">手机把一幅线稿投到纸面上。功能最直白，适合商店首图、官网插画，也可以做图标。</p>
+      </div>
+      <div class="lockup"><img src="../brand/concept-4-beam-and-page.svg" alt=""><strong>ArDraw</strong><em>AR drawing for iPhone</em></div>
+    </section>
+  </div>
+
+  <footer>
+    <span><b>Recommendation:</b> 02 Pencil A is the most legible app icon at small sizes; 03 Beam &amp; Page explains the product fastest. They can coexist — mark vs. illustration.</span>
+    <span>Vector concepts · final 1024×1024 icon, favicon set and horizontal lockup to follow.</span>
+  </footer>
+</body>
+</html>

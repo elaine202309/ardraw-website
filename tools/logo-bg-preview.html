@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1600px; height: 940px; }
+  body {
+    background: #f5f6fb;
+    font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    color: #0b0f19;
+    padding: 54px 60px 40px;
+  }
+  header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 30px; }
+  .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #3d5bff; margin-bottom: 10px; }
+  h1 { margin: 0; font-size: 46px; font-weight: 800; letter-spacing: -.045em; line-height: 1; }
+  header p { margin: 0 0 4px; max-width: 470px; font-size: 14px; line-height: 1.6; color: #5b6478; text-align: right; }
+
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .card {
+    background: #fff;
+    border: 1px solid #e5e8f1;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 18px 40px -30px rgba(24, 32, 64, .3);
+    display: flex;
+    flex-direction: column;
+    min-height: 610px;
+  }
+  .icon { width: 100%; aspect-ratio: 1; border-radius: 46px; display: block; box-shadow: 0 18px 34px -18px rgba(24, 32, 64, .35); }
+  .bottom-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+  .small { width: 52px; height: 52px; border-radius: 12px; display: block; }
+  .small-label { font-size: 10px; font-weight: 700; color: #8a93a8; letter-spacing: .06em; text-transform: uppercase; }
+
+  .copy { margin-top: 18px; }
+  .meta { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+  .num { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: #8a93a8; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; background: #eef0ff; color: #4c3fd6; font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  h2 { margin: 0 0 7px; font-size: 22px; font-weight: 800; letter-spacing: -.035em; }
+  .desc { margin: 0; font-size: 13px; line-height: 1.65; color: #5b6478; }
+
+  footer { margin-top: 24px; display: flex; justify-content: space-between; gap: 40px; font-size: 12px; line-height: 1.5; color: #8a93a8; }
+  footer b { color: #5b6478; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="eyebrow">Pencil A · background directions</div>
+      <h1>Same mark, four grounds.</h1>
+    </div>
+    <p>The sketch is unchanged. Only the ground and the line color move: brand gradient, ink, sketch paper, or mist.</p>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <img class="icon" src="../brand/ardraw-icon-sketch.svg" alt="Gradient background">
+      <div class="bottom-row"><img class="small" src="../brand/ardraw-icon-sketch.svg" alt=""><span class="small-label">64 px</span></div>
+      <div class="copy">
+        <div class="meta"><span class="num">01</span><span class="badge">Current</span></div>
+        <h2>Brand gradient</h2>
+        <p class="desc">现在的蓝紫渐变。最亮、最有货架存在感，和网站主色完全一致。</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <img class="icon" src="../brand/ardraw-icon-ink.svg" alt="Ink background">
+      <div class="bottom-row"><img class="small" src="../brand/ardraw-icon-ink.svg" alt=""><span class="small-label">64 px</span></div>
+      <div class="copy">
+        <div class="meta"><span class="num">02</span></div>
+        <h2>Ink</h2>
+        <p class="desc">近黑底 + 白线稿，对比最强。像在暗色速写本上画出来的，偏高级、偏工具感。</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <img class="icon" src="../brand/ardraw-icon-paper.svg" alt="Paper background">
+      <div class="bottom-row"><img class="small" src="../brand/ardraw-icon-paper.svg" alt=""><span class="small-label">64 px</span></div>
+      <div class="copy">
+        <div class="meta"><span class="num">03</span><span class="badge">Recommended</span></div>
+        <h2>Paper</h2>
+        <p class="desc">暖白素描纸 + 石墨线稿 + 极淡点阵。最贴“投影到纸上、用铅笔描”的产品动作，也最容易和同类蓝紫图标区分。</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <img class="icon" src="../brand/ardraw-icon-mist.svg" alt="Mist background">
+      <div class="bottom-row"><img class="small" src="../brand/ardraw-icon-mist.svg" alt=""><span class="small-label">64 px</span></div>
+      <div class="copy">
+        <div class="meta"><span class="num">04</span></div>
+        <h2>Mist</h2>
+        <p class="desc">浅雾蓝 + 深靛蓝线稿。最轻、最干净，接近 Apple 自带应用的质感，但货架冲击力弱一些。</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <span><b>My pick:</b> 03 Paper is the most distinctive for a tracing app and makes the pencil details legible; 02 Ink is the safest premium alternative; 01 keeps the current brand.</span>
+    <span>All four use the same vector mark and the same 1024 artboard.</span>
+  </footer>
+</body>
+</html>

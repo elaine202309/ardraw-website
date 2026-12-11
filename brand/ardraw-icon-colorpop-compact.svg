@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="ArDraw logo concept: Pencil A">
+  <defs>
+    <linearGradient id="bg" x1="96" y1="64" x2="928" y2="960" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF4DF"/>
+      <stop offset=".52" stop-color="#FFE8CB"/>
+      <stop offset="1" stop-color="#FFD9DF"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(250 140) rotate(42) scale(860)">
+      <stop stop-color="#FFFFFF" stop-opacity=".5"/>
+      <stop offset="1" stop-color="url(#mark)" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#180A4E" flood-opacity=".28"/>
+    </filter>
+    <linearGradient id="mark" x1="280" y1="240" x2="770" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2F6BFF"/><stop offset=".52" stop-color="#7C3AED"/><stop offset="1" stop-color="#FF5C8A"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+
+  <!-- AR focus point above the apex -->
+  <circle cx="512" cy="226" r="34" fill="none" stroke="url(#mark)" stroke-width="12" opacity=".55"/>
+  <circle cx="512" cy="226" r="9" fill="url(#mark)"/>
+
+  <g>
+    <!-- left leg -->
+    <path d="M330 752L512 268" fill="none" stroke="url(#mark)" stroke-width="88" stroke-linecap="round"/>
+
+    <!-- crossbar -->
+    <path d="M414 560H646" fill="none" stroke="url(#mark)" stroke-width="72" stroke-linecap="round"/>
+
+    <!-- right leg is a pencil -->
+    <g transform="translate(512 268) rotate(-22.5)">
+      <rect x="-44" y="0" width="88" height="400" rx="36" fill="url(#mark)"/>
+      <rect x="-44" y="348" width="88" height="16" fill="#FFC24B"/>
+      <path d="M-44 400H44L0 510Z" fill="url(#mark)"/>
+      <path d="M0 400H44L0 510Z" fill="#FFD1E0" opacity=".55"/>
+      <path d="M-16 460L0 510L16 460Z" fill="#1B1430"/>
+    </g>
+  </g>
+</svg>

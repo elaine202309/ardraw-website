@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1600px; height: 1120px; }
+  body {
+    background: #f5f6fb;
+    font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    color: #0b0f19;
+    padding: 54px 60px 40px;
+  }
+  header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 30px; }
+  .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #3d5bff; margin-bottom: 10px; }
+  h1 { margin: 0; font-size: 46px; font-weight: 800; letter-spacing: -.045em; line-height: 1; }
+  header p { margin: 0 0 4px; max-width: 470px; font-size: 14px; line-height: 1.6; color: #5b6478; text-align: right; }
+
+  .main { display: grid; grid-template-columns: 500px 1fr; gap: 28px; }
+  .panel { background: #fff; border: 1px solid #e5e8f1; border-radius: 24px; padding: 30px; box-shadow: 0 18px 40px -30px rgba(24, 32, 64, .3); }
+
+  .hero-icon { width: 360px; height: 360px; border-radius: 80px; display: block; margin: 0 auto 26px; box-shadow: 0 30px 50px -24px rgba(76, 63, 214, .55); }
+  .sizes { display: flex; align-items: flex-end; justify-content: center; gap: 26px; }
+  .sizes figure { margin: 0; text-align: center; }
+  .sizes img { display: block; margin: 0 auto 8px; box-shadow: 0 8px 16px -8px rgba(76, 63, 214, .5); }
+  .sizes .s180 { width: 180px; height: 180px; border-radius: 40px; }
+  .sizes .s96 { width: 96px; height: 96px; border-radius: 22px; }
+  .sizes .s64 { width: 64px; height: 64px; border-radius: 15px; }
+  .sizes .s32 { width: 32px; height: 32px; border-radius: 8px; }
+  .sizes figcaption { font-size: 10px; font-weight: 700; color: #8a93a8; letter-spacing: .06em; }
+
+  .copy h2 { margin: 0 0 12px; font-size: 34px; font-weight: 800; letter-spacing: -.04em; }
+  .copy > p { margin: 0 0 22px; font-size: 15px; line-height: 1.7; color: #5b6478; }
+  .notes { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 12px; }
+  .notes li { position: relative; padding-left: 22px; font-size: 14px; line-height: 1.6; color: #3c4459; }
+  .notes li::before { content: ""; position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, #3d5bff, #a855f7); }
+  .notes li strong { color: #0b0f19; font-weight: 700; }
+
+  .compare { display: flex; align-items: center; gap: 22px; padding: 18px 20px; background: #f7f8fc; border: 1px solid #eef1f8; border-radius: 18px; }
+  .compare figure { margin: 0; text-align: center; }
+  .compare img { width: 112px; height: 112px; border-radius: 26px; display: block; margin-bottom: 7px; }
+  .compare figcaption { font-size: 11px; font-weight: 700; color: #8a93a8; }
+  .compare .arrow { font-size: 22px; color: #b7bed0; }
+
+  .strip { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .lockup { display: flex; align-items: center; gap: 16px; padding: 24px 28px; border-radius: 20px; }
+  .lockup img { width: 56px; height: 56px; border-radius: 13px; }
+  .lockup strong { font-size: 34px; font-weight: 800; letter-spacing: -.045em; }
+  .lockup em { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .04em; margin-left: 6px; }
+  .lockup--light { background: #fff; border: 1px solid #e5e8f1; color: #0b0f19; }
+  .lockup--light em { color: #8a93a8; }
+  .lockup--dark { background: #0a0e1a; color: #fff; }
+  .lockup--dark em { color: #8b94ab; }
+
+  footer { margin-top: 18px; display: flex; justify-content: space-between; font-size: 12px; color: #8a93a8; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="eyebrow">Pencil A · sketch refinement</div>
+      <h1>A drawn, not printed.</h1>
+    </div>
+    <p>The same silhouette, with a second pencil pass, a hand-drawn focus ring, and graphite dust at the tip.</p>
+  </header>
+
+  <div class="main">
+    <div class="panel">
+      <img class="hero-icon" src="../brand/ardraw-icon-sketch.svg" alt="ArDraw sketch icon">
+      <div class="sizes">
+        <figure><img class="s180" src="../brand/ardraw-icon-sketch.svg" alt=""><figcaption>180</figcaption></figure>
+        <figure><img class="s96" src="../brand/ardraw-icon-sketch.svg" alt=""><figcaption>96</figcaption></figure>
+        <figure><img class="s64" src="../brand/ardraw-icon-sketch.svg" alt=""><figcaption>64</figcaption></figure>
+        <figure><img class="s32" src="../brand/ardraw-icon-sketch.svg" alt=""><figcaption>32</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="panel copy">
+      <h2>Pencil A, sketched</h2>
+      <p>保留 A 与铅笔的主形，只加“手画出来”的证据。细节在 180px 时可见，缩到 64px 时退后，A 的轮廓和铅笔尖仍然清楚。</p>
+      <ul class="notes">
+        <li><strong>手绘对焦圈</strong>：顶部一个断开的圆，像用铅笔随手圈出的对焦点。</li>
+        <li><strong>二次描线</strong>：主笔画旁有一条更轻的重复线，像真的描过两遍。</li>
+        <li><strong>笔触细节</strong>：笔身切面、笔尖木纹和石墨碎屑，只在局部出现。</li>
+      </ul>
+      <div class="compare">
+        <figure><img src="../brand/concept-2-pencil-a.svg" alt="Clean version"><figcaption>Clean</figcaption></figure>
+        <span class="arrow">→</span>
+        <figure><img src="../brand/ardraw-icon-sketch.svg" alt="Sketch version"><figcaption>Sketch</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="lockup lockup--light">
+      <img src="../brand/ardraw-icon-sketch.svg" alt="">
+      <strong>ArDraw</strong><em>AR drawing for iPhone</em>
+    </div>
+    <div class="lockup lockup--dark">
+      <img src="../brand/ardraw-icon-sketch.svg" alt="">
+      <strong>ArDraw</strong><em>AR drawing for iPhone</em>
+    </div>
+  </div>
+
+  <footer>
+    <span>Sketch details are vector and print-safe. Final exports: 1024×1024 icon, favicon 180/64/32, horizontal lockup.</span>
+    <span>ArDraw · Pencil A</span>
+  </footer>
+</body>
+</html>

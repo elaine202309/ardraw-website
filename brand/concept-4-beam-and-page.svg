@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="ArDraw logo concept: Beam and page">
+  <defs>
+    <linearGradient id="bg" x1="96" y1="64" x2="928" y2="960" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3D5BFF"/>
+      <stop offset=".52" stop-color="#6247F0"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(250 140) rotate(42) scale(860)">
+      <stop stop-color="#fff" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x1="340" y1="790" x2="610" y2="690" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3D5BFF"/>
+      <stop offset="1" stop-color="#A855F7"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#180A4E" flood-opacity=".28"/>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+
+  <!-- projection cone -->
+  <path d="M512 272L300 690H724Z" fill="#fff" opacity=".16"/>
+  <path d="M512 272L318 682" fill="none" stroke="#fff" stroke-width="12" opacity=".35"/>
+  <path d="M512 272L706 682" fill="none" stroke="#fff" stroke-width="12" opacity=".35"/>
+
+  <!-- paper -->
+  <g filter="url(#sh)">
+    <rect x="286" y="650" width="452" height="200" rx="26" fill="#fff"/>
+    <!-- drawing on the paper -->
+    <path d="M342 790L412 700L460 752L522 690L604 790"
+          fill="none" stroke="url(#line)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="594" cy="714" r="18" fill="#A855F7"/>
+  </g>
+
+  <!-- phone -->
+  <g filter="url(#sh)">
+    <rect x="440" y="184" width="144" height="88" rx="24" fill="#fff"/>
+    <rect x="486" y="202" width="52" height="6" rx="3" fill="#DAD6FF"/>
+    <rect x="486" y="248" width="52" height="6" rx="3" fill="#DAD6FF"/>
+  </g>
+</svg>

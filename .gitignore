@@ -1,0 +1,19 @@
+# Full-resolution source screenshots (kept locally for tools/prepare-images.js)
+images/source/
+
+# Local screenshot checks
+tools/*.png
+tools/competitors/
+tools/full-*.png
+tools/check-*.png
+tools/contact-*.png
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Large App Store screenshot exports (local deliverables)
+app-store/screenshots/*/
+
+# Large App Store header exports (local deliverables)
+app-store/header/*.png

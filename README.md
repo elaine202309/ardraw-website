@@ -53,6 +53,14 @@ Useful query parameters while reviewing:
 
 All links are relative, so the site works both at the GitHub Pages URL and on a custom domain. If a custom domain is added, put it in `CNAME` and update the absolute URLs listed below.
 
+Regenerate `sitemap.xml` after adding or changing pages:
+
+```bash
+node tools/build-sitemap.js
+```
+
+It lists every root HTML page except `404.html`, uses `https://ardraw.mxcode.com/` as the base, and takes each `lastmod` from that file's latest git commit date.
+
 ## Before launch
 
 - [x] **App Store link.** All download buttons and the JSON-LD `downloadUrl` point to https://apps.apple.com/us/app/ar-draw-paint-sketch/id6839998495 (replaced 2026-12-08). Confirm the link resolves before publishing.

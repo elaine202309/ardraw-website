@@ -754,9 +754,9 @@ function render(l) {
   lines.push('| Field | Value |');
   lines.push('| --- | --- |');
   lines.push('| App Store URL | `https://apps.apple.com/us/app/ar-draw-paint-sketch/id6839998495` |');
-  lines.push('| Support URL | `https://elaine202309.github.io/ardraw-website/support.html` |');
-  lines.push('| Marketing URL | `https://elaine202309.github.io/ardraw-website/` |');
-  lines.push('| Privacy Policy URL | `https://elaine202309.github.io/ardraw-website/privacy.html` |');
+  lines.push('| Support URL | `https://ardraw.mxcode.com/support.html` |');
+  lines.push('| Marketing URL | `https://ardraw.mxcode.com/` |');
+  lines.push('| Privacy Policy URL | `https://ardraw.mxcode.com/privacy.html` |');
   lines.push('');
   return lines.join('\n');
 }

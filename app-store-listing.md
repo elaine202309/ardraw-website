@@ -104,9 +104,9 @@ Count: 150 / 4,000.
 | Field | Value |
 | --- | --- |
 | App Store URL | `https://apps.apple.com/us/app/ar-draw-paint-sketch/id6839998495` |
-| Support URL | `https://elaine202309.github.io/ardraw-website/support.html` |
-| Marketing URL | `https://elaine202309.github.io/ardraw-website/` |
-| Privacy Policy URL | `https://elaine202309.github.io/ardraw-website/privacy.html` |
+| Support URL | `https://ardraw.mxcode.com/support.html` |
+| Marketing URL | `https://ardraw.mxcode.com/` |
+| Privacy Policy URL | `https://ardraw.mxcode.com/privacy.html` |
 
 Replace the GitHub Pages prefix with the final domain if one is bound.
 

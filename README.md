@@ -4,7 +4,7 @@ Static marketing site for **AR Draw: Paint & Sketch**, an AR drawing app for iPh
 
 - Local path: `C:\Users\elain\ardraw-website`
 - Stack: plain HTML, CSS and JavaScript. No framework, no build step.
-- Live: https://elaine202309.github.io/ardraw-website/ (GitHub Pages, repo https://github.com/elaine202309/ardraw-website, public, `main`).
+- Live: https://ardraw.mxcode.com/ (custom domain via `CNAME`; repo https://github.com/elaine202309/ardraw-website, public, `main`). The `elaine202309.github.io/ardraw-website` Pages URL redirects to the custom domain.
 - App Store: https://apps.apple.com/us/app/ar-draw-paint-sketch/id6839998495 (pending release; the ID did not resolve through the public lookup on 2026-12-08 — verify once live).
 
 ## Pages
@@ -47,7 +47,7 @@ Useful query parameters while reviewing:
 ## Deployed site
 
 - Repository: https://github.com/elaine202309/ardraw-website (public, `main`)
-- Live: https://elaine202309.github.io/ardraw-website/
+- Live: https://ardraw.mxcode.com/ (custom domain from `CNAME`; the GitHub Pages URL redirects here)
 - Pages source: `main` branch, repository root. Pushes to `main` redeploy automatically.
 - First deployment: 2026-12-11.
 
@@ -56,8 +56,7 @@ All links are relative, so the site works both at the GitHub Pages URL and on a 
 ## Before launch
 
 - [x] **App Store link.** All download buttons and the JSON-LD `downloadUrl` point to https://apps.apple.com/us/app/ar-draw-paint-sketch/id6839998495 (replaced 2026-12-08). Confirm the link resolves before publishing.
-- [ ] **Absolute URLs.** Replace `https://elaine202309.github.io/ardraw-website` in `canonical`, `og:url`, JSON-LD, `sitemap.xml`, `robots.txt` and `llms.txt` if a custom domain is used.
-      `grep -rn "elaine202309.github.io/ardraw-website" . --exclude-dir=.git`
+- [x] **Absolute URLs.** Updated to `https://ardraw.mxcode.com/` on 2026-12-19 in `canonical`, `og:url`, `og:image`, JSON-LD, `sitemap.xml`, `robots.txt`, `llms.txt` and the App Store URL fields. If the domain changes again, run `grep -rn "ardraw.mxcode.com" . --exclude-dir=.git`.
 - [ ] **Support email.** The site uses `support@mxcode.com`. Confirm this is the address that will be monitored.
 - [x] **Privacy policy.** Production version effective 2026-12-10; draft banner removed. Before submitting, confirm the camera/photo/diagnostics claims match the final build and the App Privacy answers in App Store Connect.
 - [x] **Terms.** Production version effective 2026-12-10; draft banner removed. Governing law is set to the People's Republic of China — confirm the entity and jurisdiction with counsel, or ask to change it.

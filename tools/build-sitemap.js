@@ -1,4 +1,4 @@
-// Regenerates sitemap.xml from the public HTML pages.
+// Regenerates sitemap.xml from the public HTML pages (root pages + /blog/).
 // Usage: node tools/build-sitemap.js
 const fs = require('fs');
 const path = require('path');
@@ -10,10 +10,21 @@ const EXCLUDE = new Set(['404.html']);
 const META = {
   'index.html': { changefreq: 'monthly', priority: '1.0' },
   'how-to-use.html': { changefreq: 'monthly', priority: '0.8' },
+  'blog/index.html': { changefreq: 'weekly', priority: '0.7' },
+  'blog/how-to-trace-a-photo-onto-paper.html': { changefreq: 'monthly', priority: '0.7' },
   'support.html': { changefreq: 'monthly', priority: '0.6' },
   'privacy.html': { changefreq: 'yearly', priority: '0.3' },
   'terms.html': { changefreq: 'yearly', priority: '0.3' },
 };
+const ORDER = [
+  'index.html',
+  'how-to-use.html',
+  'blog/index.html',
+  'blog/how-to-trace-a-photo-onto-paper.html',
+  'support.html',
+  'privacy.html',
+  'terms.html',
+];
 
 function lastmod(file) {
   try {
@@ -23,20 +34,27 @@ function lastmod(file) {
   return new Date().toISOString().slice(0, 10);
 }
 
-const ORDER = ['index.html', 'how-to-use.html', 'support.html', 'privacy.html', 'terms.html'];
-const pages = fs
-  .readdirSync(ROOT)
-  .filter((f) => f.endsWith('.html') && !EXCLUDE.has(f))
-  .sort((a, b) => {
-    const ia = ORDER.indexOf(a);
-    const ib = ORDER.indexOf(b);
-    if (ia !== -1 || ib !== -1) return (ia === -1 ? ORDER.length : ia) - (ib === -1 ? ORDER.length : ib);
-    return a.localeCompare(b);
-  });
+function htmlFiles(dir) {
+  const full = path.join(ROOT, dir);
+  if (!fs.existsSync(full)) return [];
+  return fs
+    .readdirSync(full)
+    .filter((f) => f.endsWith('.html'))
+    .map((f) => (dir ? `${dir}/${f}` : f));
+}
+
+const pages = [...htmlFiles(''), ...htmlFiles('blog')].filter((f) => !EXCLUDE.has(f));
+
+pages.sort((a, b) => {
+  const ia = ORDER.indexOf(a);
+  const ib = ORDER.indexOf(b);
+  if (ia !== -1 || ib !== -1) return (ia === -1 ? ORDER.length : ia) - (ib === -1 ? ORDER.length : ib);
+  return a.localeCompare(b);
+});
 
 const rows = pages.map((f) => {
   const meta = META[f] || { changefreq: 'monthly', priority: '0.5' };
-  const loc = BASE + (f === 'index.html' ? '' : f);
+  const loc = BASE + (f === 'index.html' ? '' : f === 'blog/index.html' ? 'blog/' : f);
   return `  <url>
     <loc>${loc}</loc>
     <lastmod>${lastmod(f)}</lastmod>

@@ -13,6 +13,8 @@ Static marketing site for **AR Draw: Paint & Sketch**, an AR drawing app for iPh
 | --- | --- |
 | `index.html` | Home: hero, how it works, features, template gallery with filters, photo import, FAQ, CTA |
 | `how-to-use.html` | Step-by-step AR tracing guide, photo import, Free Draw, tips and troubleshooting |
+| `blog/index.html` | Blog index listing published guides |
+| `blog/how-to-trace-a-photo-onto-paper.html` | First blog article: trace a photo onto paper with an iPhone |
 | `support.html` | Contact, quick fixes and common questions |
 | `privacy.html` | Privacy policy (production, effective 2026-12-10) |
 | `terms.html` | Terms of use (production, effective 2026-12-10) |
@@ -59,7 +61,17 @@ Regenerate `sitemap.xml` after adding or changing pages:
 node tools/build-sitemap.js
 ```
 
-It lists every root HTML page except `404.html`, uses `https://ardraw.mxcode.com/` as the base, and takes each `lastmod` from that file's latest git commit date.
+It lists every root HTML page except `404.html` plus the pages in `blog/`, uses `https://ardraw.mxcode.com/` as the base, and takes each `lastmod` from that file's latest git commit date.
+
+## Blog
+
+Articles live in `blog/` and reuse the site header, footer, `prose` styles and the shared `css/style.css`. Blog pages reference assets with `../`.
+
+To add a post:
+1. Copy `blog/how-to-trace-a-photo-onto-paper.html` to `blog/<slug>.html`, update the title, description, canonical, OG tags, `BlogPosting` JSON-LD and body, and include the same GA4 tag in `<head>`.
+2. Add a `.post-card` to `blog/index.html` and add the post to its `Blog` JSON-LD.
+3. Add `<slug>.html` to `META` and `ORDER` in `tools/build-sitemap.js`, then run `node tools/build-sitemap.js` and `node tools/check-links.js`.
+4. Add a line in `llms.txt` and links from any relevant articles.
 
 ## Before launch
 

@@ -1,14 +1,16 @@
 # AR Draw: Paint & Sketch
 
-> AR Draw: Paint & Sketch is an AR drawing app for iPhone. It projects a template or an imported photo onto paper through the camera, so you can trace the lines with a real pencil.
+> AR Draw: Paint & Sketch is an AR drawing app for iPhone. It projects a template or an imported photo onto paper through the camera (Draw with Camera) or shows it full-screen (Draw with Screen), so you can trace the lines with a real pencil.
 
 Key pages:
 - Home: https://ardraw.mxcode.com/
 - Guide: https://ardraw.mxcode.com/how-to-use.html
+- Blog: https://ardraw.mxcode.com/blog/
+- Article: How to Trace a Photo Onto Paper with Your iPhone: https://ardraw.mxcode.com/blog/how-to-trace-a-photo-onto-paper.html
 - Support: https://ardraw.mxcode.com/support.html
 - Privacy Policy: https://ardraw.mxcode.com/privacy.html
 - Terms of Use: https://ardraw.mxcode.com/terms.html
 
-Features: live AR tracing with zoom, opacity and rotation controls; templates across anatomy, cute, animals, people and aesthetics; photo import with Original, Sketch, Watercolor and Line Art previews; Free Draw with a color palette, brush size, eraser and share.
+Features: Draw with Camera (AR tracing) and Draw with Screen, with zoom, opacity, rotation, grid and lock controls; templates across anatomy, cute, animals, people and aesthetics; photo import with Original, Sketch, Watercolor and Line Art previews; Free Draw with a color palette, brush size, eraser and share.
 
 Requirements: iPhone, paper, a pencil, and something to prop the phone above the page.

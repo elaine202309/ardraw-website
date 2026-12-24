@@ -2,7 +2,11 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'));
+const blogDir = path.join(ROOT, 'blog');
+const pages = [
+  ...fs.readdirSync(ROOT).filter((f) => f.endsWith('.html')),
+  ...(fs.existsSync(blogDir) ? fs.readdirSync(blogDir).filter((f) => f.endsWith('.html')).map((f) => 'blog/' + f) : []),
+];
 
 let problems = 0;
 function fail(msg) { console.log('MISSING:', msg); problems++; }

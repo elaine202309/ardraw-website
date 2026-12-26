@@ -7,6 +7,7 @@ Key pages:
 - Guide: https://ardraw.mxcode.com/how-to-use.html
 - Blog: https://ardraw.mxcode.com/blog/
 - Article: How to Trace a Photo Onto Paper with Your iPhone: https://ardraw.mxcode.com/blog/how-to-trace-a-photo-onto-paper.html
+- Article: How to Draw a Face from a Photo: https://ardraw.mxcode.com/blog/how-to-draw-a-face-from-a-photo.html
 - Support: https://ardraw.mxcode.com/support.html
 - Privacy Policy: https://ardraw.mxcode.com/privacy.html
 - Terms of Use: https://ardraw.mxcode.com/terms.html

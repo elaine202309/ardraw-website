@@ -14,7 +14,8 @@ Static marketing site for **AR Draw: Paint & Sketch**, an AR drawing app for iPh
 | `index.html` | Home: hero, how it works, features, template gallery with filters, photo import, FAQ, CTA |
 | `how-to-use.html` | Step-by-step AR tracing guide, photo import, Free Draw, tips and troubleshooting |
 | `blog/index.html` | Blog index listing published guides |
-| `blog/how-to-trace-a-photo-onto-paper.html` | First blog article: trace a photo onto paper with an iPhone |
+| `blog/how-to-trace-a-photo-onto-paper.html` | Blog article: trace a photo onto paper with an iPhone |
+| `blog/how-to-draw-a-face-from-a-photo.html` | Blog article: draw a face from a photo, step by step |
 | `support.html` | Contact, quick fixes and common questions |
 | `privacy.html` | Privacy policy (production, effective 2026-12-10) |
 | `terms.html` | Terms of use (production, effective 2026-12-10) |
